@@ -75,7 +75,7 @@ npx playwright install chromium && npm run e2e
 
 Релизы (`v*`) собираются в CI: статическая страница в архиве, контрольные суммы и подтверждение происхождения: `gh attestation verify plan-postcard-v0.1.0.tar.gz --repo Oleg4311/plan-postcard`.
 
-Лицензия: MIT. Сделано с помощью Claude.
+Лицензия: MIT.
 
 ---
 
@@ -83,4 +83,4 @@ npx playwright install chromium && npm run e2e
 
 **plan-postcard** compares two PostgreSQL `EXPLAIN` plans in the browser: speed-up headline, what changed (access method, join type, table order, added/removed nodes), per-node self time, planner misestimates, and which problems were **fixed** or **introduced** — matched across the two plans. JSON and text formats (incl. psql frames, CRLF, old 9.x output), auto-detected; without `ANALYZE` it compares cost estimates and says so. Results go out as a 1200×630 **postcard** (SVG/PNG) or a **self-contained link** (both plans deflate-compressed into the URL hash, zip-bomb protected). Nothing is uploaded.
 
-Verified against real PostgreSQL: 56 queries on PG 18 are parsed in four ways (JSON/text × with/without ANALYZE) and the trees must be identical; the same check runs on live servers 14/16/17 in CI; 1,500 corrupted plans never crash the parser; node matching is checked for identity, symmetry and a metamorphic "extra node on top" property; insights are checked for false positives under `Limit` and inside parallel plans. 34 Node tests + 20 browser tests with axe, mutation-checked. Honest limits: time is compared as measured (cache warmth is flagged, not normalized), parallel node time is summed across processes, matching is heuristic, insights are observations rather than diagnoses. MIT licensed. Built with Claude.
+Verified against real PostgreSQL: 56 queries on PG 18 are parsed in four ways (JSON/text × with/without ANALYZE) and the trees must be identical; the same check runs on live servers 14/16/17 in CI; 1,500 corrupted plans never crash the parser; node matching is checked for identity, symmetry and a metamorphic "extra node on top" property; insights are checked for false positives under `Limit` and inside parallel plans. 34 Node tests + 20 browser tests with axe, mutation-checked. Honest limits: time is compared as measured (cache warmth is flagged, not normalized), parallel node time is summed across processes, matching is heuristic, insights are observations rather than diagnoses. MIT licensed.
